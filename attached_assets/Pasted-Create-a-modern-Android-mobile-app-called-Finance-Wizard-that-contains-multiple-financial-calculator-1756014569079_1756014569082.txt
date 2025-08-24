@@ -1,0 +1,113 @@
+Create a modern Android mobile app called Finance Wizard that contains multiple financial calculators with a clean, minimal, professional UI. Use a consistent design language across all pages: white background, subtle card-style input boxes, bold headers, large number displays, rounded buttons, and a soft blue + dark gray color theme. Each calculator should have two main sections: Input Form (top) and Results Display (bottom). Show results in both numeric and descriptive format. Include icons for each tool in the navigation menu. The app should have bottom navigation with tabs for: Home, Calculators, Saved, Settings.
+
+Pages to design:
+
+1. Home Page
+
+
+
+Welcome header: "Finance Wizard"
+
+Quick access cards for most-used calculators (TVM, Loan, Currency Converter).
+
+Recent saved calculations preview.
+
+
+2. TVM Calculator (Time Value of Money)
+
+
+
+Inputs: Present Value (PV), Future Value (FV), Interest Rate, Number of Periods, Payment.
+
+Toggle for annuity due vs. ordinary annuity.
+
+Output: Solve for missing variable (user chooses which).
+
+
+3. Currency Converter
+
+
+
+Inputs: Amount, From Currency, To Currency.
+
+Live exchange rate API integration.
+
+Result shows converted amount and rate details.
+
+
+4. Loan Calculator
+
+
+
+Inputs: Loan Amount, Interest Rate, Loan Term, Payment Frequency.
+
+Output: Monthly Payment, Total Interest, Total Payment.
+
+Amortization schedule table (expandable).
+
+
+5. Compound Interest Calculator
+
+
+
+Inputs: Principal, Rate, Time (years), Compounding Frequency, Contributions.
+
+Output: Future Value, Interest Earned.
+
+Graph view (balance growth over time).
+
+
+6. Credit Card Payoff Calculator
+
+
+
+Inputs: Balance, Interest Rate, Monthly Payment.
+
+Output: Time to Payoff, Total Interest Paid.
+
+
+7. 401K / Retirement Calculator
+
+
+
+Inputs: Current Age, Retirement Age, Annual Contribution, Employer Match, Expected Return.
+
+Output: Estimated Retirement Balance.
+
+Graph: Yearly balance growth.
+
+
+8. Tip Calculator
+
+
+
+Inputs: Bill Amount, Tip %, Split Between (people).
+
+Output: Tip Amount, Total Bill, Each Person’s Share.
+
+
+9. APR Calculator
+
+
+
+Inputs: Loan Amount, Fees, Interest Rate, Term.
+
+Output: Effective APR, Total Cost.
+
+
+10. ROI Calculator
+
+
+
+Inputs: Initial Investment, Final Value, Costs.
+
+Output: ROI % and Profit/Loss.
+
+
+11. BOL Calculator (Break-Even / Business Operating Leverage)
+
+
+
+Inputs: Fixed Costs, Variable Costs, Sales Price, Units Sold.
+
+Output: Break-Even Point, Operating Leverage.
