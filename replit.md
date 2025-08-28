@@ -1,8 +1,8 @@
-# Finance Wizard Calculator App
+# Cal-Art Calculator App
 
 ## Overview
 
-Finance Wizard is a modern financial calculator web application built with React and TypeScript. The app provides multiple specialized calculators for various financial scenarios including Time Value of Money (TVM), loan calculations, currency conversion, compound interest, credit card payoff, retirement planning, tip calculations, APR calculations, ROI analysis, and break-even calculations. The application features a clean, mobile-first design optimized for professional financial calculations with the ability to save and retrieve calculation history.
+Cal-Art is a modern financial calculator web application built with React and TypeScript. The app provides multiple specialized calculators for various financial scenarios including Time Value of Money (TVM), loan calculations, currency conversion, compound interest, credit card payoff, retirement planning, tip calculations, APR calculations, ROI analysis, and break-even calculations. The application features a clean, mobile-first design optimized for professional financial calculations with the ability to save and retrieve calculation history.
 
 ## User Preferences
 

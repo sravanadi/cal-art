@@ -1,9 +1,11 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { Calculator, ChartLine, Home as HomeIcon, DollarSign, CreditCard, PiggyBank, Receipt, Percent, BarChart3, Scale, ArrowRightLeft } from "lucide-react";
+import { Calculator, ChartLine, Home as HomeIcon, DollarSign, CreditCard, PiggyBank, Receipt, Percent, BarChart3, Scale, ArrowRightLeft, Trash2 } from "lucide-react";
 import type { Calculation } from "@shared/schema";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 const calculators = [
   {
@@ -89,10 +91,36 @@ const calculators = [
 ];
 
 export default function Home() {
+  const { toast } = useToast();
   const { data: recentCalculations = [], isLoading } = useQuery<Calculation[]>({
     queryKey: ['/api/calculations'],
     refetchInterval: false,
   });
+
+  const deleteCalculationMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await apiRequest('DELETE', `/api/calculations/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/calculations'] });
+      toast({
+        title: "Calculation deleted",
+        description: "The calculation has been removed from your history.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to delete calculation. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleDeleteCalculation = (id: string, event: React.MouseEvent) => {
+    event.stopPropagation();
+    deleteCalculationMutation.mutate(id);
+  };
 
   const featuredCalculators = calculators.filter(calc => calc.featured);
   const allCalculators = calculators.filter(calc => !calc.featured);
@@ -102,7 +130,7 @@ export default function Home() {
       {/* Header */}
       <header className="bg-white border-b border-border px-4 py-4 sticky top-0 z-10">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-secondary">Finance Wizard</h1>
+          <h1 className="text-2xl font-bold text-secondary">Cal-Art</h1>
           <Button variant="ghost" size="icon" data-testid="button-bookmark">
             <Calculator className="h-5 w-5" />
           </Button>
@@ -209,7 +237,7 @@ export default function Home() {
                 <Card key={calculation.id} data-testid={`card-recent-calculation-${calculation.id}`}>
                   <CardContent className="p-3">
                     <div className="flex justify-between items-center">
-                      <div>
+                      <div className="flex-1">
                         <p className="text-sm font-medium text-secondary" data-testid={`text-calculation-title-${calculation.id}`}>
                           {calculation.title}
                         </p>
@@ -217,12 +245,24 @@ export default function Home() {
                           {calculation.calculatorType}
                         </p>
                       </div>
-                      <p className="text-sm font-semibold text-primary" data-testid={`text-calculation-result-${calculation.id}`}>
-                        {typeof calculation.results === 'object' && calculation.results ? 
-                          (calculation.results as any).primaryResult || 'Calculated' 
-                          : 'Calculated'
-                        }
-                      </p>
+                      <div className="flex items-center space-x-2">
+                        <p className="text-sm font-semibold text-primary" data-testid={`text-calculation-result-${calculation.id}`}>
+                          {typeof calculation.results === 'object' && calculation.results ? 
+                            (calculation.results as any).primaryResult || 'Calculated' 
+                            : 'Calculated'
+                          }
+                        </p>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={(e) => handleDeleteCalculation(calculation.id, e)}
+                          disabled={deleteCalculationMutation.isPending}
+                          className="h-8 w-8 p-0 text-muted-foreground hover:text-destructive"
+                          data-testid={`button-delete-calculation-${calculation.id}`}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
