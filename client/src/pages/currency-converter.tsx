@@ -60,7 +60,18 @@ export default function CurrencyConverter() {
   const watchedValues = form.watch();
 
   const { data: rateData, isLoading: isLoadingRate, refetch } = useQuery<ExchangeRateResponse>({
-    queryKey: ['/api/exchange-rates', { from: watchedValues.fromCurrency, to: watchedValues.toCurrency }],
+    queryKey: ['/api/exchange-rates', watchedValues.fromCurrency, watchedValues.toCurrency],
+    queryFn: async () => {
+      const params = new URLSearchParams({
+        from: watchedValues.fromCurrency,
+        to: watchedValues.toCurrency
+      });
+      const response = await fetch(`/api/exchange-rates?${params}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch exchange rates');
+      }
+      return response.json();
+    },
     enabled: !!(watchedValues.fromCurrency && watchedValues.toCurrency && watchedValues.fromCurrency !== watchedValues.toCurrency),
     refetchInterval: 60000, // Refresh every minute
   });

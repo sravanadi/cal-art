@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -35,9 +37,9 @@
   --sidebar-accent-foreground: hsl(217 91% 59%);
   --sidebar-border: hsl(214 32% 91%);
   --sidebar-ring: hsl(217 91% 59%);
-  --font-sans: Inter, sans-serif;
+  --font-sans: 'Space Mono', monospace;
   --font-serif: Georgia, serif;
-  --font-mono: Menlo, monospace;
+  --font-mono: 'Space Mono', monospace;
   --radius: 0.5rem;
 }
 
