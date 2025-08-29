@@ -14,6 +14,7 @@ import CalculatorLayout from "@/components/calculator-layout";
 import CalculatorCard from "@/components/calculator-card";
 import { calculateLoan, type LoanInputs, type LoanResults } from "@/lib/calculations";
 import { Calculator } from "lucide-react";
+import { useCurrency } from "@/contexts/currency-context";
 
 const loanFormSchema = z.object({
   loanAmount: z.coerce.number().min(1, "Loan amount must be greater than 0"),
@@ -28,6 +29,7 @@ export default function LoanCalculator() {
   const [results, setResults] = useState<LoanResults | null>(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { formatCurrency, getCurrencySymbol } = useCurrency();
 
   const form = useForm<LoanFormData>({
     resolver: zodResolver(loanFormSchema),
@@ -88,10 +90,10 @@ export default function LoanCalculator() {
     const formData = form.getValues();
     saveCalculationMutation.mutate({
       calculatorType: 'loan',
-      title: `Loan: $${formData.loanAmount.toLocaleString()} at ${formData.interestRate}%`,
+      title: `Loan: ${formatCurrency(formData.loanAmount)} at ${formData.interestRate}%`,
       inputs: formData,
       results: {
-        primaryResult: `$${results.monthlyPayment.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo`,
+        primaryResult: `${formatCurrency(results.monthlyPayment)}/mo`,
         ...results
       },
     });
@@ -111,7 +113,7 @@ export default function LoanCalculator() {
                     <FormLabel>Loan Amount</FormLabel>
                     <FormControl>
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">$</span>
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">{getCurrencySymbol()}</span>
                         <Input
                           type="number"
                           placeholder="250,000"

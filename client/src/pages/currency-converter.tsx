@@ -14,18 +14,7 @@ import CalculatorLayout from "@/components/calculator-layout";
 import CalculatorCard from "@/components/calculator-card";
 import { Calculator, RefreshCw } from "lucide-react";
 
-const currencies = [
-  { code: 'USD', name: 'US Dollar' },
-  { code: 'EUR', name: 'Euro' },
-  { code: 'GBP', name: 'British Pound' },
-  { code: 'JPY', name: 'Japanese Yen' },
-  { code: 'CAD', name: 'Canadian Dollar' },
-  { code: 'AUD', name: 'Australian Dollar' },
-  { code: 'CHF', name: 'Swiss Franc' },
-  { code: 'CNY', name: 'Chinese Yuan' },
-  { code: 'INR', name: 'Indian Rupee' },
-  { code: 'MXN', name: 'Mexican Peso' }
-];
+import { currencies } from "@/contexts/currency-context";
 
 const currencyFormSchema = z.object({
   amount: z.coerce.number().min(0.01, "Amount must be greater than 0"),

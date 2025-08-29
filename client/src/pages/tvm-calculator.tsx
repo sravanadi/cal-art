@@ -15,6 +15,7 @@ import CalculatorLayout from "@/components/calculator-layout";
 import CalculatorCard from "@/components/calculator-card";
 import { calculateTvm, type TvmInputs, type TvmResults } from "@/lib/calculations";
 import { Calculator } from "lucide-react";
+import { useCurrency } from "@/contexts/currency-context";
 
 const tvmFormSchema = z.object({
   solveFor: z.enum(['fv', 'pv', 'rate', 'periods', 'payment']),
@@ -32,6 +33,7 @@ export default function TvmCalculator() {
   const [results, setResults] = useState<TvmResults | null>(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { formatCurrency, getCurrencySymbol } = useCurrency();
 
   const form = useForm<TvmFormData>({
     resolver: zodResolver(tvmFormSchema),
@@ -100,7 +102,7 @@ export default function TvmCalculator() {
       title: `TVM: ${results.description}`,
       inputs: formData,
       results: {
-        primaryResult: `$${results.calculatedValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+        primaryResult: `${formatCurrency(results.calculatedValue)}`,
         ...results
       },
     });
@@ -145,7 +147,7 @@ export default function TvmCalculator() {
                     <FormLabel>Present Value (PV)</FormLabel>
                     <FormControl>
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">$</span>
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">{getCurrencySymbol()}</span>
                         <Input
                           type="number"
                           placeholder="0.00"
@@ -168,7 +170,7 @@ export default function TvmCalculator() {
                     <FormLabel>Future Value (FV)</FormLabel>
                     <FormControl>
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">$</span>
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">{getCurrencySymbol()}</span>
                         <Input
                           type="number"
                           placeholder="0.00"
@@ -234,7 +236,7 @@ export default function TvmCalculator() {
                     <FormLabel>Payment (PMT)</FormLabel>
                     <FormControl>
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">$</span>
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">{getCurrencySymbol()}</span>
                         <Input
                           type="number"
                           placeholder="0.00"

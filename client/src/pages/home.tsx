@@ -6,6 +6,7 @@ import { Calculator, ChartLine, Home as HomeIcon, DollarSign, CreditCard, PiggyB
 import type { Calculation } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import CurrencySelector from "@/components/currency-selector";
 
 const calculators = [
   {
@@ -131,9 +132,12 @@ export default function Home() {
       <header className="bg-white border-b border-border px-4 py-4 sticky top-0 z-10">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold text-secondary">Cal-Art</h1>
-          <Button variant="ghost" size="icon" data-testid="button-bookmark">
-            <Calculator className="h-5 w-5" />
-          </Button>
+          <div className="flex items-center space-x-2">
+            <CurrencySelector />
+            <Button variant="ghost" size="icon" data-testid="button-bookmark">
+              <Calculator className="h-5 w-5" />
+            </Button>
+          </div>
         </div>
       </header>
 

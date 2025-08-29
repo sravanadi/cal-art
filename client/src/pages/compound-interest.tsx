@@ -14,6 +14,7 @@ import CalculatorLayout from "@/components/calculator-layout";
 import CalculatorCard from "@/components/calculator-card";
 import { calculateCompoundInterest, type CompoundInterestInputs, type CompoundInterestResults } from "@/lib/calculations";
 import { Calculator } from "lucide-react";
+import { useCurrency } from "@/contexts/currency-context";
 
 const compoundFormSchema = z.object({
   principal: z.coerce.number().min(1, "Principal must be greater than 0"),
@@ -29,6 +30,7 @@ export default function CompoundInterest() {
   const [results, setResults] = useState<CompoundInterestResults | null>(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { formatCurrency, getCurrencySymbol } = useCurrency();
 
   const form = useForm<CompoundFormData>({
     resolver: zodResolver(compoundFormSchema),
@@ -114,7 +116,7 @@ export default function CompoundInterest() {
                     <FormLabel>Principal Amount</FormLabel>
                     <FormControl>
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">$</span>
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">{getCurrencySymbol()}</span>
                         <Input
                           type="number"
                           placeholder="10,000"
@@ -205,7 +207,7 @@ export default function CompoundInterest() {
                     <FormLabel>Monthly Contribution</FormLabel>
                     <FormControl>
                       <div className="relative">
-                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">$</span>
+                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">{getCurrencySymbol()}</span>
                         <Input
                           type="number"
                           placeholder="0.00"
